@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StellarSystem Documentation</title>
+  <style>
+    /* ── Reset & Base ──────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #0d1117;
+      --card:         #161b22;
+      --border:       #30363d;
+      --accent:       #f97316;
+      --accent-dim:   #c2600e;
+      --text:         #e6edf3;
+      --muted:        #8b949e;
+      --code-bg:      #1c2128;
+      --success:      #3fb950;
+      --warning:      #d29922;
+      --danger:       #f85149;
+      --radius:       8px;
+      --radius-lg:    12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Layout ────────────────────────────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    section { padding: 56px 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    /* ── Typography ────────────────────────────────────────────────────────── */
+    h1, h2, h3, h4 { font-weight: 600; line-height: 1.3; }
+
+    h2 {
+      font-size: 1.6rem;
+      color: var(--accent);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.4em;
+      background: var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--text); }
+
+    p { margin-bottom: 14px; color: var(--text); }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Hero ──────────────────────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(160deg, #0d1117 0%, #161b22 60%, #1a1f2e 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 0 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -80px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(249,115,22,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero .tagline { font-size: 1.15rem; color: var(--muted); margin-bottom: 24px; }
+
+    .hero .author { font-size: 0.9rem; color: var(--muted); }
+    .hero .author a { color: var(--accent); font-weight: 600; }
+
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+    .badge .dot-orange { background: var(--accent); }
+
+    /* ── Cards ─────────────────────────────────────────────────────────────── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+
+    .card h3 { color: var(--accent); font-size: 1rem; margin-bottom: 8px; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+
+    .card .tag {
+      display: inline-block;
+      background: rgba(249,115,22,0.12);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    /* ── Steps ─────────────────────────────────────────────────────────────── */
+    .steps { display: flex; flex-direction: column; gap: 20px; }
+
+    .step { display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; }
+
+    .step-num {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: #fff;
+      flex-shrink: 0;
+    }
+
+    .step-content h3 { margin-bottom: 8px; }
+
+    /* ── Code ───────────────────────────────────────────────────────────────── */
+    pre, code {
+      font-family: "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+      font-size: 0.85rem;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.82rem;
+      color: #e6edf3;
+    }
+
+    pre code { background: none; border: none; padding: 0; font-size: inherit; }
+
+    .kw  { color: #ff7b72; }
+    .fn  { color: #d2a8ff; }
+    .ty  { color: #79c0ff; }
+    .str { color: #a5d6ff; }
+    .cm  { color: #8b949e; font-style: italic; }
+    .num { color: #f2cc60; }
+    .pp  { color: #f97316; }
+
+    /* ── Tables ─────────────────────────────────────────────────────────────── */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+
+    thead tr { background: var(--code-bg); }
+
+    th {
+      text-align: left;
+      padding: 12px 16px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.025); }
+    td code { font-size: 0.8rem; }
+
+    /* ── Details / Collapsibles ─────────────────────────────────────────────── */
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    details[open] { border-color: var(--accent); }
+
+    summary {
+      cursor: pointer;
+      padding: 14px 20px;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+
+    summary:hover { background: rgba(249,115,22,0.06); }
+
+    summary::after {
+      content: "›";
+      font-size: 1.2rem;
+      color: var(--accent);
+      transition: transform 0.2s;
+    }
+
+    details[open] summary::after { transform: rotate(90deg); }
+
+    .details-body { padding: 0 20px 20px; border-top: 1px solid var(--border); }
+
+    .details-body .fn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .details-body .fn-row:last-child { border-bottom: none; }
+
+    .fn-sig { font-family: "Cascadia Code", "Fira Code", Consolas, monospace; font-size: 0.82rem; color: var(--text); }
+    .fn-desc { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    .fn-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .fn-badge.bp  { background: rgba(121,192,255,0.15); color: #79c0ff; }
+    .fn-badge.cpp { background: rgba(210,168,255,0.15); color: #d2a8ff; }
+
+    /* ── Pitfalls ───────────────────────────────────────────────────────────── */
+    .pitfall-grid { display: flex; flex-direction: column; gap: 14px; }
+
+    .pitfall {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--danger);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+    }
+
+    .pitfall.warn { border-left-color: var(--warning); }
+    .pitfall.info { border-left-color: #58a6ff; }
+
+    .pitfall-icon { font-size: 1.4rem; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+    .pitfall-body h4 { font-size: 0.95rem; color: var(--text); margin-bottom: 4px; }
+    .pitfall-body p  { font-size: 0.875rem; color: var(--muted); margin: 0; }
+
+    /* ── Architecture Diagram ───────────────────────────────────────────────── */
+    .arch-diagram {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      overflow-x: auto;
+    }
+
+    .arch-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .arch-row + .arch-row { margin-top: 24px; }
+
+    .arch-box {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      font-size: 0.85rem;
+      font-family: "Cascadia Code", Consolas, monospace;
+      color: var(--text);
+      white-space: nowrap;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+
+    .arch-box.primary  { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    .arch-box.secondary { border-color: #58a6ff; color: #79c0ff; }
+    .arch-box.optional  { border-color: var(--border); color: var(--muted); border-style: dashed; }
+
+    .arch-box .arch-label {
+      position: absolute;
+      top: -10px; left: 10px;
+      background: var(--code-bg);
+      font-size: 0.65rem;
+      color: var(--muted);
+      padding: 0 6px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-family: inherit;
+    }
+
+    .arch-arrow { color: var(--muted); font-size: 1.1rem; flex-shrink: 0; }
+
+    .arch-sub { margin-top: 16px; margin-left: 32px; display: flex; flex-direction: column; gap: 10px; }
+    .arch-sub-row { display: flex; align-items: center; gap: 12px; }
+    .arch-indent { width: 2px; background: var(--border); border-radius: 2px; align-self: stretch; margin-right: 4px; flex-shrink: 0; }
+
+    /* ── Nav ────────────────────────────────────────────────────────────────── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      overflow-x: auto;
+    }
+
+    .nav-inner a {
+      padding: 14px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 0.15s;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-inner a:hover { color: var(--text); text-decoration: none; border-bottom-color: var(--accent); }
+
+    /* ── Footer ─────────────────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a { color: var(--accent); }
+
+    /* ── Utility ─────────────────────────────────────────────────────────────── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+    .muted  { color: var(--muted); }
+    .accent { color: var(--accent); }
+    .mono   { font-family: "Cascadia Code", Consolas, monospace; }
+
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mt-32 { margin-top: 32px; }
+
+    .default-true  { color: var(--success); font-weight: 600; }
+    .default-false { color: var(--muted); }
+
+    /* ── Screenshots ─────────────────────────────────────────────────────────── */
+    .bp-screenshot {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+
+    .bp-screenshot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: opacity 0.15s;
+    }
+
+    .bp-screenshot img:hover { opacity: 0.9; }
+
+    .bp-screenshot figcaption {
+      padding: 7px 14px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-family: "Cascadia Code", Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#quickstart">Quick Start</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#parameters">Orbital Parameters</a>
+    <a href="#api">API Reference</a>
+    <a href="#procedural">Procedural Generator</a>
+    <a href="#planetdata">FPlanetData</a>
+    <a href="#multiplayer">Multiplayer</a>
+    <a href="#pitfalls">Pitfalls</a>
+    <a href="#tutorials">Tutorials</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ═════════════════════════════════════════════════════════════════ -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-badge">v1.2</div>
+    <h1><span>Stellar</span>System</h1>
+    <p class="tagline">Keplerian Orbital Mechanics Plugin for Unreal Engine 5</p>
+    <p class="author">
+      by <a href="https://www.linkedin.com/in/th%C3%A9o-de-nanassy-b2b554b6/" target="_blank">Théo de Nanassy</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.youtube.com/@TheoUnreal" target="_blank">@TheoUnreal</a>
+    </p>
+    <div class="badges">
+      <span class="badge"><span class="dot"></span>UE 5.7 Compatible</span>
+      <span class="badge"><span class="dot dot-orange"></span>Blueprint &amp; C++</span>
+      <span class="badge"><span class="dot"></span>Multiplayer Ready</span>
+      <span class="badge"><span class="dot dot-orange"></span>Procedural Generation</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══ QUICK START ══════════════════════════════════════════════════════════ -->
+<section id="quickstart">
+  <div class="container">
+    <h2>Quick Start</h2>
+    <p class="muted" style="margin-bottom:32px;">Three steps to get an actor orbiting another actor. Works identically in Blueprint and C++.</p>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Place an OrbitingActor in the level</h3>
+          <p class="muted">Drag an <code>AOrbitingActor</code> from the Place Actors panel into your level. This actor will orbit another actor you designate as its center. Alternatively, add an <code>OrbitActorComponent</code> to any existing actor.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Assign an Orbit Center</h3>
+          <p class="muted">Select the <code>OrbitingActor</code> in the level → Detail Panel → <strong>1-Orbit</strong> category → set <code>OrbitCenter</code> to any actor in the level (your Sun, a planet, any scene actor).</p>
+          <pre><code><span class="cm">// C++ equivalent</span>
+<span class="ty">AOrbitingActor</span>* Planet = ...;
+Planet-&gt;OrbitCenter = SunActor;
+Planet-&gt;OrbitRadius = <span class="num">10000.0f</span>;
+Planet-&gt;OrbitSpeed  = <span class="num">30.0f</span>;  <span class="cm">// degrees/second → one orbit per 12 s</span></code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Hit Play</h3>
+          <p class="muted">The actor orbits its center in real time. Enable <code>bSeeTrajectory</code> to visualize the orbit ellipse in the editor viewport. Adjust <code>Eccentricity</code>, <code>Inclination</code>, <code>ArgumentOfPeriapsis</code>, and <code>LongitudeOfAscendingNode</code> to place the orbit anywhere in 3D space.</p>
+          <figure class="bp-screenshot" style="margin-top:16px;">
+            <img src="SS_Viewport.png" alt="Multiple inclined orbits visible in the UE5 editor viewport with bSeeTrajectory enabled" loading="lazy" />
+            <figcaption>Three inclined orbits with LongitudeOfAscendingNode = 0 / 120 / 240 — bSeeTrajectory enabled</figcaption>
+          </figure>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ ARCHITECTURE ══════════════════════════════════════════════════════════ -->
+<section id="architecture">
+  <div class="container">
+    <h2>Architecture</h2>
+    <p class="muted" style="margin-bottom:28px;">StellarSystem provides two ways to add orbital motion to an actor, plus a standalone procedural generator.</p>
+
+    <div class="arch-diagram">
+
+      <div class="arch-row">
+        <div class="arch-box primary">
+          <span class="arch-label">Standalone Actor</span>
+          AOrbitingActor
+        </div>
+        <div class="arch-arrow">──</div>
+        <div class="arch-box" style="border-color:#3fb950;color:#3fb950; font-size:0.8rem;">
+          Drop into level<br>All params in Details Panel<br>Mesh, material included
+        </div>
+      </div>
+
+      <div class="arch-row" style="margin-top:16px;">
+        <div class="arch-box secondary">
+          <span class="arch-label">Component</span>
+          UOrbitActorComponent
+        </div>
+        <div class="arch-arrow">──</div>
+        <div class="arch-box" style="border-color:#3fb950;color:#3fb950; font-size:0.8rem;">
+          Attach to any AActor<br>Same orbital params<br>No mesh dependency
+        </div>
+      </div>
+
+      <div class="arch-row" style="margin-top:28px; padding-top:24px; border-top:1px solid var(--border);">
+        <div class="arch-box primary">
+          <span class="arch-label">Procedural</span>
+          AProceduralGenerator
+        </div>
+        <div class="arch-arrow">──spawns──&gt;</div>
+        <div class="arch-box secondary">N × AOrbitingActor</div>
+        <div class="arch-arrow">+</div>
+        <div class="arch-box" style="border-color:#3fb950;color:#3fb950; font-size:0.8rem;">FPlanetData per actor</div>
+      </div>
+
+      <div class="arch-row" style="margin-top:28px; padding-top:24px; border-top:1px solid var(--border);">
+        <div class="arch-box optional">
+          <span class="arch-label">Math Library</span>
+          UOrbitalMath
+        </div>
+        <div class="arch-arrow">──pure──&gt;</div>
+        <div class="arch-box" style="font-size:0.78rem;color:var(--muted);border-color:var(--border);">GetOrbitalPeriod<br>GetOrbitalSpeedFactor<br>GetDistanceToFocus<br>ComputeMeanMotion</div>
+      </div>
+
+    </div>
+
+    <div class="two-col mt-32">
+      <div class="card">
+        <h3>AOrbitingActor vs UOrbitActorComponent</h3>
+        <p>Use <strong>AOrbitingActor</strong> when you want a self-contained orbiting body with its own mesh, material, and planet data. Use <strong>UOrbitActorComponent</strong> when you want to add orbital motion to an existing actor you already have (a character, a projectile, a camera rig) without changing its class hierarchy.</p>
+      </div>
+      <div class="card">
+        <h3>Keplerian Orbits</h3>
+        <p>Position is computed analytically each frame from Kepler's equations. There is no physics simulation or velocity accumulation. The orbit is always geometrically perfect: set <code>Eccentricity = 0</code> for a circle, approach <code>0.99</code> for a near-parabolic trajectory. Speed varies along the orbit (faster at periapsis, slower at apoapsis) per Kepler's second law.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ORBITAL PARAMETERS ════════════════════════════════════════════════════ -->
+<section id="parameters">
+  <div class="container">
+    <h2>Orbital Parameters</h2>
+    <p class="muted" style="margin-bottom:20px;">All parameters are available in the <strong>1-Orbit</strong> category of the Details Panel and fully replicated for multiplayer. The same fields exist on both <code>AOrbitingActor</code> and <code>UOrbitActorComponent</code>.</p>
+    <figure class="bp-screenshot" style="margin-bottom:24px;">
+      <img src="SS_DetailsPanel.png" alt="OrbitingActor Details Panel showing the 1-Orbit category with all Keplerian parameters" loading="lazy" />
+      <figcaption>OrbitingActor — Details Panel, category 1-Orbit</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Type</th>
+            <th>Default</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>OrbitCenter</code></td>
+            <td><code>AActor*</code></td>
+            <td class="muted">None</td>
+            <td>The actor this body orbits. Required. Can be any actor in the level — a sun, a planet, a camera mount.</td>
+          </tr>
+          <tr>
+            <td><code>OrbitRadius</code></td>
+            <td><code>float</code></td>
+            <td><code>5000</code></td>
+            <td>Semi-major axis in Unreal Units. Defines the size of the orbit. At <code>Eccentricity = 0</code> this is the constant orbital distance.</td>
+          </tr>
+          <tr>
+            <td><code>OrbitSpeed</code></td>
+            <td><code>float</code></td>
+            <td><code>30</code></td>
+            <td>Mean motion in degrees per second. <code>30 deg/s</code> = one full orbit every 12 seconds. Use <code>ComputeOrbitSpeedFromMass</code> to derive this from a parent mass.</td>
+          </tr>
+          <tr>
+            <td><code>InitialAngle</code></td>
+            <td><code>float</code></td>
+            <td><code>0</code></td>
+            <td>Starting mean anomaly in degrees. Offset multiple bodies to different positions along the same orbit path.</td>
+          </tr>
+          <tr>
+            <td><code>Eccentricity</code></td>
+            <td><code>float</code></td>
+            <td><code>0.0</code></td>
+            <td>Shape of the orbit. <code>0</code> = perfect circle. <code>0.5</code> = visible ellipse. Max <code>0.99</code>. The body moves faster at periapsis and slower at apoapsis (Kepler's second law).</td>
+          </tr>
+          <tr>
+            <td><code>Inclination</code></td>
+            <td><code>float</code></td>
+            <td><code>0.0</code></td>
+            <td>Tilt of the orbital plane in degrees. <code>0</code> = orbit lies flat on the XY plane. <code>90</code> = orbit is vertical.</td>
+          </tr>
+          <tr>
+            <td><code>ArgumentOfPeriapsis</code></td>
+            <td><code>float</code></td>
+            <td><code>0.0</code></td>
+            <td>Keplerian ω — rotates the ellipse within its own orbital plane, changing which direction the closest approach faces. Range [0, 360].</td>
+          </tr>
+          <tr>
+            <td><code>LongitudeOfAscendingNode</code></td>
+            <td><code>float</code></td>
+            <td><code>0.0</code></td>
+            <td>Keplerian Ω — rotates the orbital plane around the vertical Z axis. Use this to orient inclined orbits in different directions. Range [0, 360].</td>
+          </tr>
+          <tr>
+            <td><code>bSeeTrajectory</code></td>
+            <td><code>bool</code></td>
+            <td class="default-false">false</td>
+            <td>Draws the orbit ellipse as a debug line in the editor viewport. Editor-only. Not replicated.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:32px; margin-bottom:12px;">Axial Rotation — Category: <code>2-Rotation</code></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>RotationSpeed</code></td>
+            <td><code>float</code></td>
+            <td><code>0.0</code></td>
+            <td>Self-rotation around the actor's own axis, in degrees per second. <code>0</code> = no spin.</td>
+          </tr>
+          <tr>
+            <td><code>AxialTilt</code></td>
+            <td><code>float</code></td>
+            <td><code>0.0</code></td>
+            <td>Tilt of the spin axis relative to the orbital plane in degrees. Range [0, 180]. Earth ≈ 23.5°, Uranus ≈ 97.8°, Venus ≈ 177.4°.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-32">
+      <h3 style="margin-bottom:16px;">Visual Guide — The Three Rotation Angles</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="tag">Inclination (i)</div>
+          <h3>Orbital Plane Tilt</h3>
+          <p>Tilts the entire orbital plane. At <code>i = 0</code> all orbits are flat. At <code>i = 90</code> the orbit is vertical (polar orbit). Multiple bodies at different inclinations produce overlapping orbital planes viewed from the side.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Longitude of Ascending Node (Ω)</div>
+          <h3>Plane Orientation</h3>
+          <p>Rotates <em>which direction</em> the inclined orbit faces around the vertical axis. Three planets at the same inclination but Ω = 0°/120°/240° produce a perfect Y shape viewed from above.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Argument of Periapsis (ω)</div>
+          <h3>Ellipse Orientation</h3>
+          <p>Rotates the ellipse <em>within</em> its own orbital plane. Determines which direction the closest approach (periapsis) faces. Two orbits with the same shape but different ω have their ellipses rotated relative to each other.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ API REFERENCE ═════════════════════════════════════════════════════════ -->
+<section id="api">
+  <div class="container">
+    <h2>API Reference</h2>
+    <p class="muted" style="margin-bottom:24px;">Pure Blueprint utility functions available under the <strong>Stellar System | Orbital Math</strong> category in the Blueprint node browser.</p>
+
+    <details open>
+      <summary>Orbital Math</summary>
+      <div class="details-body">
+
+        <div class="fn-row">
+          <div>
+            <div class="fn-sig"><span class="ty">float</span> <span class="fn">GetOrbitalPeriod</span>(<span class="ty">float</span> OrbitSpeedDegPerSec)</div>
+            <div class="fn-desc">Returns the orbital period in seconds. Formula: <code>360 / OrbitSpeedDegPerSec</code>. Example: <code>OrbitSpeed = 30</code> → period = 12 s.</div>
+          </div>
+          <span class="fn-badge bp">Blueprint Pure</span>
+        </div>
+        <figure class="bp-screenshot">
+          <img src="SS_NodesPeriod.png" alt="GetOrbitalPeriod and GetOrbitalSpeedFactor Blueprint nodes" loading="lazy" />
+          <figcaption>Get Orbital Period and Get Orbital Speed Factor nodes in Blueprint</figcaption>
+        </figure>
+
+        <div class="fn-row">
+          <div>
+            <div class="fn-sig"><span class="ty">float</span> <span class="fn">GetOrbitalSpeedFactor</span>(<span class="ty">float</span> MeanAnomalyDeg, <span class="ty">float</span> Eccentricity)</div>
+            <div class="fn-desc">Returns the instantaneous speed ratio relative to mean speed. Greater than 1 near periapsis (fastest), less than 1 near apoapsis (slowest), exactly 1 for circular orbits. Useful for HUD displays, audio pitch, or visual effects tied to orbital velocity.</div>
+          </div>
+          <span class="fn-badge bp">Blueprint Pure</span>
+        </div>
+
+        <div class="fn-row">
+          <div>
+            <div class="fn-sig"><span class="ty">float</span> <span class="fn">GetDistanceToFocus</span>(<span class="ty">float</span> MeanAnomalyDeg, <span class="ty">float</span> SemiMajorAxis, <span class="ty">float</span> Eccentricity)</div>
+            <div class="fn-desc">Returns the current distance from the orbiting body to the orbit focus in Unreal Units. Minimum at periapsis (<code>r = a(1-e)</code>), maximum at apoapsis (<code>r = a(1+e)</code>).</div>
+          </div>
+          <span class="fn-badge bp">Blueprint Pure</span>
+        </div>
+
+        <div class="fn-row">
+          <div>
+            <div class="fn-sig"><span class="ty">float</span> <span class="fn">ComputeOrbitSpeedFromMass</span>(<span class="ty">float</span> ParentMassEarthMasses, <span class="ty">float</span> OrbitRadius, <span class="ty">float</span> GravitationalConstant)</div>
+            <div class="fn-desc">Kepler's Third Law — computes the <code>OrbitSpeed</code> value (degrees/second) that gives a physically consistent orbital period for a body at the given distance from a parent of the given mass. Assign the result directly to <code>OrbitSpeed</code>. Default <code>GravitationalConstant = 800000</code>.</div>
+          </div>
+          <span class="fn-badge bp">Blueprint Pure</span>
+        </div>
+        <figure class="bp-screenshot">
+          <img src="SS_NodeMass.png" alt="Compute Orbit Speed From Mass Blueprint node" loading="lazy" />
+          <figcaption>Compute Orbit Speed From Mass — Kepler's Third Law as a Blueprint node</figcaption>
+        </figure>
+
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ══ PROCEDURAL GENERATOR ══════════════════════════════════════════════════ -->
+<section id="procedural">
+  <div class="container">
+    <h2>Procedural Generator</h2>
+    <p class="muted" style="margin-bottom:20px;">Drop an <code>AProceduralGenerator</code> into any level and it will spawn a complete star system on <code>BeginPlay</code>: suns, planets, and satellites — each with a randomized <code>FPlanetData</code>, physically consistent <code>OrbitSpeed</code>, and collision-safe orbit radius.</p>
+    <figure class="bp-screenshot" style="margin-bottom:24px;">
+      <img src="SS_ProceduralGen.png" alt="AProceduralGenerator Details Panel showing generation parameters" loading="lazy" />
+      <figcaption>AProceduralGenerator — Details Panel</figcaption>
+    </figure>
+
+    <div class="pitfall info" style="margin-bottom:24px;">
+      <div class="pitfall-icon">&#8505;</div>
+      <div class="pitfall-body">
+        <h4>Orbit collision detection accounts for eccentricity</h4>
+        <p>The generator uses periapsis/apoapsis overlap checking, not simple radius comparison. This means high eccentricity values significantly reduce the number of orbits that fit within the radius range. With <code>MaxEccentricity = 0.8</code>, two orbits need their radii to differ by a factor of ~9× to avoid overlap. Treat <code>PlanetsPerSun</code> as a maximum, not a guarantee.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:12px;">Generation Parameters — Category: <code>1-Generation</code></h3>
+    <div class="table-wrap" style="margin-bottom:24px;">
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>NumberOfSuns</code></td><td><code>int32</code></td><td><code>1</code></td><td>Number of suns to spawn. Each sun gets its own set of planets.</td></tr>
+          <tr><td><code>PlanetsPerSun</code></td><td><code>int32</code></td><td><code>5</code></td><td>Maximum planets attempted per sun. Actual count may be lower if the radius range cannot fit non-overlapping orbits.</td></tr>
+          <tr><td><code>SatellitesPerPlanet</code></td><td><code>int32</code></td><td><code>2</code></td><td>Maximum satellites per planet.</td></tr>
+          <tr><td><code>Seed</code></td><td><code>int32</code></td><td><code>0</code></td><td>Random seed. Same seed always produces the same system.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:12px;">Orbit Radius — Category: <code>2-Orbit Radius</code></h3>
+    <div class="table-wrap" style="margin-bottom:24px;">
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>MinPlanetOrbitRadius</code> / <code>MaxPlanetOrbitRadius</code></td><td><code>float</code></td><td>Radius range for planet orbits in Unreal Units. Make this range wide enough to fit all requested planets, especially with high eccentricity.</td></tr>
+          <tr><td><code>MinSatelliteOrbitRadius</code> / <code>MaxSatelliteOrbitRadius</code></td><td><code>float</code></td><td>Radius range for satellite orbits around each planet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:12px;">Orbit Parameters — Category: <code>3-Orbit Parameters</code></h3>
+    <div class="table-wrap" style="margin-bottom:24px;">
+      <table>
+        <thead><tr><th>Field</th><th>Range</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>MinEccentricity</code> / <code>MaxEccentricity</code></td><td>[0.0, 0.99]</td><td>Eccentricity range for generated orbits.</td></tr>
+          <tr><td><code>MinInclination</code> / <code>MaxInclination</code></td><td>degrees</td><td>Inclination range. Set both to 0 for a flat system.</td></tr>
+          <tr><td><code>MinArgumentOfPeriapsis</code> / <code>MaxArgumentOfPeriapsis</code></td><td>[0, 360]</td><td>Randomizes ellipse orientation within each orbital plane.</td></tr>
+          <tr><td><code>MinLongitudeOfAscendingNode</code> / <code>MaxLongitudeOfAscendingNode</code></td><td>[0, 360]</td><td>Randomizes the orbital plane direction. Set both to 0 for co-planar orbits.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:12px;">Other Parameters</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Field</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>4-Scale</code></td><td><code>MinScale</code> / <code>MaxScale</code></td><td>Random scale range (FVector) applied to each generated body.</td></tr>
+          <tr><td><code>5-Rotation</code></td><td><code>MinRotationSpeed</code> / <code>MaxRotationSpeed</code></td><td>Axial rotation speed range in degrees/second.</td></tr>
+          <tr><td><code>6-Physics</code></td><td><code>GravitationalConstant</code></td><td>Scaled G used to derive <code>OrbitSpeed</code> from mass via Kepler's Third Law. Default ≈ 800 000. Double it to halve all orbital periods.</td></tr>
+          <tr><td><code>7-Planet Types</code></td><td><code>LavaTemperatureThreshold</code>, <code>RockyTemperatureThreshold</code>, <code>DesertTemperatureThreshold</code>, <code>OceanTemperatureThreshold</code></td><td>Temperature thresholds (Kelvin) used to classify planets. Bodies above the lava threshold become Lava, below ocean threshold become Ice. Massive cold planets (mass &gt; 10 Earth masses below desert threshold) become Gas Giants.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FPLANETDATA ════════════════════════════════════════════════════════════ -->
+<section id="planetdata">
+  <div class="container">
+    <h2>FPlanetData</h2>
+    <p class="muted" style="margin-bottom:20px;">Every <code>AOrbitingActor</code> carries an <code>FPlanetData</code> struct in its <strong>3-Planet Data</strong> category. Populated automatically by the procedural generator; set manually for hand-crafted bodies.</p>
+
+    <div class="table-wrap" style="margin-bottom:24px;">
+      <table>
+        <thead><tr><th>Field</th><th>Category</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>Name</code></td><td>Identity</td><td><code>FString</code></td><td>Body name. Procedurally generated from syllable combinations.</td></tr>
+          <tr><td><code>Type</code></td><td>Identity</td><td><code>EPlanetType</code></td><td>Planet classification. See EPlanetType below.</td></tr>
+          <tr><td><code>SurfaceTemperature</code></td><td>Physics</td><td><code>float</code></td><td>Surface temperature in Kelvin, derived from orbit radius using an inverse-square approximation.</td></tr>
+          <tr><td><code>Mass</code></td><td>Physics</td><td><code>float</code></td><td>Body mass in Earth masses. Used by the procedural generator to compute child orbit speeds via Kepler's Third Law.</td></tr>
+          <tr><td><code>Radius</code></td><td>Physics</td><td><code>float</code></td><td>Body radius in Unreal Units. Derived from actor scale at generation time.</td></tr>
+          <tr><td><code>bHasAtmosphere</code></td><td>Environment</td><td><code>bool</code></td><td>Whether the body has an atmosphere. Assigned based on planet type.</td></tr>
+          <tr><td><code>AtmosphereColor</code></td><td>Environment</td><td><code>FLinearColor</code></td><td>Visual hint for atmosphere rendering. Set per planet type.</td></tr>
+          <tr><td><code>bHasRings</code></td><td>Environment</td><td><code>bool</code></td><td>Whether the body has a ring system.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:12px;">EPlanetType</h3>
+    <div class="card-grid">
+      <div class="card"><div class="tag">Lava</div><h3>Lava</h3><p>Closest to the sun. Temperature exceeds the lava threshold. Extreme heat, no atmosphere.</p></div>
+      <div class="card"><div class="tag">Rocky</div><h3>Rocky</h3><p>Warm inner planet. Dense surface, may have thin atmosphere.</p></div>
+      <div class="card"><div class="tag">Desert</div><h3>Desert</h3><p>Moderate temperature, arid surface. Thin or no atmosphere.</p></div>
+      <div class="card"><div class="tag">Ocean</div><h3>Ocean</h3><p>Temperate zone. Liquid water, thick atmosphere, blue-green color.</p></div>
+      <div class="card"><div class="tag">Ice</div><h3>Ice</h3><p>Farthest from the sun. Below ocean threshold. Frozen surface.</p></div>
+      <div class="card"><div class="tag">Gas</div><h3>Gas Giant</h3><p>Mass &gt; 10 Earth masses and temperature below desert threshold. Ring systems common.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MULTIPLAYER ════════════════════════════════════════════════════════════ -->
+<section id="multiplayer">
+  <div class="container">
+    <h2>Multiplayer</h2>
+    <p class="muted" style="margin-bottom:24px;">StellarSystem uses a deterministic server-time approach rather than replicated position. All orbital parameters are replicated; the position itself is not.</p>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>How it works</h3>
+        <p>Every frame, each client independently computes the current angle from <code>GetServerWorldTimeSeconds()</code>:</p>
+        <pre style="margin-top:12px;"><code>CurrentAngle = FMath::Fmod(
+    InitialAngle + OrbitSpeed * ServerTime,
+    360.0f
+);</code></pre>
+        <p style="margin-top:12px;">Because all clients share the same server time and the same orbital parameters, they produce bit-identical positions with zero network bandwidth for position updates.</p>
+      </div>
+      <div class="card">
+        <h3>What is replicated</h3>
+        <p>All orbital parameters (<code>OrbitRadius</code>, <code>OrbitSpeed</code>, <code>Eccentricity</code>, <code>Inclination</code>, <code>ArgumentOfPeriapsis</code>, <code>LongitudeOfAscendingNode</code>, <code>InitialAngle</code>, <code>RotationSpeed</code>, <code>AxialTilt</code>, <code>PlanetData</code>) are marked <code>Replicated</code>.<br><br><code>CurrentAngle</code> and <code>bSeeTrajectory</code> are <strong>not</strong> replicated — the angle is recomputed deterministically and the trajectory toggle is editor-only.</p>
+      </div>
+    </div>
+
+    <div class="pitfall info mt-24">
+      <div class="pitfall-icon">&#8505;</div>
+      <div class="pitfall-body">
+        <h4>Orbit parameters must be set server-side before BeginPlay</h4>
+        <p>Since <code>CurrentAngle</code> is not replicated, changing <code>InitialAngle</code> or <code>OrbitSpeed</code> on the server after BeginPlay will be reflected correctly on all clients once the replicated properties arrive. Avoid changing these values on clients directly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PITFALLS ═══════════════════════════════════════════════════════════════ -->
+<section id="pitfalls">
+  <div class="container">
+    <h2>Common Pitfalls</h2>
+
+    <div class="pitfall-grid">
+
+      <div class="pitfall">
+        <div class="pitfall-icon">&#128683;</div>
+        <div class="pitfall-body">
+          <h4><code>OrbitCenter</code> must be set before Play</h4>
+          <p>If <code>OrbitCenter</code> is null at BeginPlay, the actor will not move. Assign it in the Details Panel for level-placed actors, or set it programmatically before the actor's BeginPlay fires (e.g. from a spawner or a Game Mode).</p>
+        </div>
+      </div>
+
+      <div class="pitfall warn">
+        <div class="pitfall-icon">&#9888;</div>
+        <div class="pitfall-body">
+          <h4>Do not initialize orbiting state in <code>BeginPlay</code> of the pooled actor</h4>
+          <p>If you spawn <code>AOrbitingActor</code> at runtime, set all orbital parameters (<code>OrbitRadius</code>, <code>OrbitSpeed</code>, etc.) <em>before</em> calling <code>FinishSpawning</code> or in the spawn template. BeginPlay reads the parameters once; changing them after BeginPlay on the server will replicate them correctly to clients, but there may be one frame of incorrect position.</p>
+        </div>
+      </div>
+
+      <div class="pitfall warn">
+        <div class="pitfall-icon">&#9888;</div>
+        <div class="pitfall-body">
+          <h4>High <code>Eccentricity</code> drastically reduces procedural planet count</h4>
+          <p>The orbit collision check compares periapsis/apoapsis ranges. With <code>MaxEccentricity = 0.8</code>, a planet at radius R occupies from <code>0.2R</code> to <code>1.8R</code>. The next planet must start above <code>1.8R + margin</code>, meaning each planet needs roughly 9× the radius of the previous one. Use <code>MaxEccentricity ≤ 0.3</code> when generating 10+ planets within a bounded radius range.</p>
+        </div>
+      </div>
+
+      <div class="pitfall info">
+        <div class="pitfall-icon">&#8505;</div>
+        <div class="pitfall-body">
+          <h4><code>bSeeTrajectory</code> only works in the editor</h4>
+          <p>The orbit ellipse visualization uses <code>DrawDebugLine</code> under <code>#if WITH_EDITOR</code>. It is not visible in packaged builds or standalone play. For runtime orbit visualization, you would need to implement a spline or procedural mesh approach separately.</p>
+        </div>
+      </div>
+
+      <div class="pitfall info">
+        <div class="pitfall-icon">&#8505;</div>
+        <div class="pitfall-body">
+          <h4><code>UOrbitActorComponent</code> does not force <code>SetReplicates(true)</code> on the owner</h4>
+          <p>When attaching an <code>OrbitActorComponent</code> to a custom actor, replication of the actor itself is your responsibility. The component replicates its own properties correctly, but if the owning actor is not replicated, clients won't receive the component updates.</p>
+        </div>
+      </div>
+
+      <div class="pitfall warn">
+        <div class="pitfall-icon">&#9888;</div>
+        <div class="pitfall-body">
+          <h4><code>ComputeTemperature</code> is anchored on <code>MinPlanetOrbitRadius</code></h4>
+          <p>The temperature function uses <code>MinPlanetOrbitRadius</code> as the baseline for the "hottest possible" position. If you change this value significantly, the temperature thresholds for planet classification will no longer map correctly to the generated radii, potentially producing all-Lava or all-Ice systems. Adjust the <strong>7-Planet Types</strong> thresholds accordingly after changing the radius range.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ TUTORIALS ═════════════════════════════════════════════════════════════ -->
+<section id="tutorials">
+  <div class="container">
+    <h2>Tutorials</h2>
+    <p class="muted" style="margin-bottom:32px;">Two walkthroughs: a hand-crafted solar system and an automated procedural one.</p>
+
+    <!-- ── Tutorial 1: Manual ── -->
+    <details open>
+      <summary>Blueprint: Hand-crafted solar system</summary>
+      <div class="details-body">
+        <div class="steps" style="margin-top:20px;">
+
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h3>Place the Sun</h3>
+              <p class="muted">Add any actor to serve as the orbit center — a <code>StaticMeshActor</code> with a sphere mesh works well. Name it <code>Sun</code>. This actor does not need any StellarSystem component; it just needs to exist in the level.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h3>Add a planet</h3>
+              <p class="muted">Drag an <code>AOrbitingActor</code> into the level. In its Details Panel → <strong>1-Orbit</strong>:</p>
+              <pre><code>OrbitCenter    → Sun (the actor placed in step 1)
+OrbitRadius    → 10000
+OrbitSpeed     → 30      ← one orbit every 12 seconds
+Eccentricity   → 0.0     ← circular orbit
+bSeeTrajectory → true    ← see the path in the editor</code></pre>
+              <p class="muted" style="margin-top:12px;">Hit <strong>Play</strong>. The planet circles the sun. Adjust <code>OrbitSpeed</code> to taste.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h3>Add an elliptical orbit</h3>
+              <p class="muted">Duplicate the planet. Set <code>Eccentricity = 0.5</code>. The orbit becomes an ellipse. The planet moves faster when it is close to the sun and slower when it is far — Kepler's second law in action. Observe the speed variation in the viewport.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h3>Add inclination and orientation</h3>
+              <p class="muted">Create three more planets, all with <code>Inclination = 45</code>, and set their <code>LongitudeOfAscendingNode</code> to <code>0</code>, <code>120</code>, <code>240</code>. Switch to <strong>Top View</strong> (T) — the three inclined orbits form a Y. This is the full Keplerian parameter set at work.</p>
+              <pre><code>Planet A: Inclination=45, LongitudeOfAscendingNode=0
+Planet B: Inclination=45, LongitudeOfAscendingNode=120
+Planet C: Inclination=45, LongitudeOfAscendingNode=240</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <h3>Add a satellite (moon)</h3>
+              <p class="muted">Add another <code>AOrbitingActor</code>. Set its <code>OrbitCenter</code> to one of the planets (not the sun). Reduce <code>OrbitRadius</code> (e.g. <code>1500</code>) and increase <code>OrbitSpeed</code> (e.g. <code>90</code>). The moon orbits the planet, which orbits the sun — full hierarchical nesting supported.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">6</div>
+            <div class="step-content">
+              <h3>Physically consistent speeds (optional)</h3>
+              <p class="muted">In a Blueprint or the Level Blueprint, use the <code>Compute Orbit Speed From Mass</code> node to derive <code>OrbitSpeed</code> from the parent's mass:</p>
+              <pre><code>Compute Orbit Speed From Mass
+  Parent Mass Earth Masses  → 333000  ← solar mass in Earth masses
+  Orbit Radius              → 10000
+  Gravitational Constant    → 800000  ← default, tune to taste
+→ result: assign to OrbitingActor.OrbitSpeed</code></pre>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </details>
+
+    <!-- ── Tutorial 2: Procedural ── -->
+    <details>
+      <summary>Blueprint: Procedural star system</summary>
+      <div class="details-body">
+        <div class="steps" style="margin-top:20px;">
+
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h3>Place an AProceduralGenerator</h3>
+              <p class="muted">Drag an <code>AProceduralGenerator</code> into your level. It will generate the full system at BeginPlay. You do not need to place any sun or planet manually.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h3>Configure the system layout</h3>
+              <p class="muted">In the Details Panel → <strong>1-Generation</strong>:</p>
+              <pre><code>NumberOfSuns      → 1
+PlanetsPerSun     → 8
+SatellitesPerPlanet → 2
+Seed              → 42   ← any number; same seed = same system</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h3>Set the radius range</h3>
+              <p class="muted">In <strong>2-Orbit Radius</strong>: set a wide enough range to fit all planets. With 8 planets and moderate eccentricity, a range of <code>2000 → 80000</code> is usually sufficient.</p>
+              <pre><code>MinPlanetOrbitRadius → 2000
+MaxPlanetOrbitRadius → 80000</code></pre>
+              <div class="pitfall warn" style="margin-top:12px;">
+                <div class="pitfall-icon">&#9888;</div>
+                <div class="pitfall-body">
+                  <h4>Keep MaxEccentricity low for large systems</h4>
+                  <p>If <code>MaxEccentricity</code> is above 0.5 and you request many planets, some will fail to find a non-overlapping orbit after 100 attempts and won't be spawned. <code>MaxEccentricity ≤ 0.3</code> is recommended for 8+ planets.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h3>Hit Play</h3>
+              <p class="muted">The system generates at BeginPlay. All planets have randomized <code>FPlanetData</code> (name, type, temperature, mass, atmosphere). Access data at runtime via Blueprint:</p>
+              <pre><code><span class="cm">// Get a reference to any spawned OrbitingActor, then:</span>
+<span class="ty">FPlanetData</span> Data = Planet-&gt;PlanetData;
+<span class="cm">// Data.Name, Data.Type, Data.SurfaceTemperature, etc.</span></code></pre>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <p style="margin-bottom:8px;">
+      <strong style="color:var(--accent);">StellarSystem</strong> &nbsp;&bull;&nbsp;
+      Copyright &copy; 2026 Théo de Nanassy. All rights reserved.
+    </p>
+    <p>
+      Distributed via <a href="https://www.fab.com" target="_blank">Fab</a>.
+      Unauthorized redistribution is prohibited.
+      &nbsp;&bull;&nbsp;
+      YouTube: <a href="https://www.youtube.com/@TheoUnreal" target="_blank">@TheoUnreal</a>
+      &nbsp;&bull;&nbsp;
+      Support: <a href="https://discord.gg/Wu5erZJJJE" target="_blank">Discord</a>
+    </p>
+    <p style="margin-top:16px; color:var(--border); font-size:0.78rem;">
+      StellarSystem v1.2 &nbsp;&bull;&nbsp; Unreal Engine 5.7
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
